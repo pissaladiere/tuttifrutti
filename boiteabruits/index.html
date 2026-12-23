@@ -275,52 +275,7 @@ document.querySelectorAll("button[data-random]").forEach(button => {
   button.addEventListener("click", () => playRandom(button.dataset.random));
 });
 
-// Boutons personnalisés : nom + catégorie, conservés dans le navigateur.
-const STORAGE_KEY = "sonomoji-custom-buttons-v1";
-const customForm = document.getElementById("custom-form");
-const customLabel = document.getElementById("custom-label");
-const customCategory = document.getElementById("custom-category");
-const customContainer = document.getElementById("custom-buttons");
 
-function loadCustomButtons() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function saveCustomButtons(items) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-}
-
-function renderCustomButtons() {
-  const items = loadCustomButtons();
-  customContainer.replaceChildren();
-
-  items.forEach((item, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = item.label;
-    button.addEventListener("click", () => playCategory(item.category));
-    customContainer.appendChild(button);
-  });
-}
-
-customForm.addEventListener("submit", event => {
-  event.preventDefault();
-  const label = customLabel.value.trim();
-  const category = customCategory.value;
-  if (!label || !soundLibrary[category]) return;
-
-  const items = loadCustomButtons();
-  items.push({ label, category });
-  saveCustomButtons(items);
-  customLabel.value = "";
-  renderCustomButtons();
-});
-
-renderCustomButtons();
 </script>
 </body>
 </html>
