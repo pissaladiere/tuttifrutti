@@ -30,7 +30,21 @@
       margin: 0 0 9px; color: var(--muted); font-size: .78rem;
       font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
     }
-    .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 9px; }
+    .buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.buttons button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 3px;
+  font-size: clamp(10px, 1.8vw, 14px);
+  white-space: nowrap;
+}
     button {
       min-height: 54px; padding: 12px 14px; border: 1px solid #555;
       border-radius: 13px; background: var(--panel); color: var(--text);
@@ -63,10 +77,20 @@
     #status { min-height: 1.4em; margin: 16px 2px 0; color: var(--muted); font-size: .88rem; text-align: center; }
     .hint { margin: 9px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
     @media (max-width: 520px) {
-      body { padding: 20px 12px 36px; }
-      .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .custom-form { grid-template-columns: 1fr; }
-      .custom-form button { width: 100%; }
+  body { padding: 20px 8px 36px; }
+
+  .buttons {
+    gap: 4px;
+  }
+
+  .buttons button {
+    padding: 8px 1px;
+    font-size: clamp(9px, 2.5vw, 12px);
+  }
+
+  .custom-form { grid-template-columns: 1fr; }
+  .custom-form button { width: 100%; }
+}
     }
   </style>
 </head>
@@ -156,13 +180,7 @@
         <option value="fart">Prout</option>
         <option value="drumroll">Tadumtsss</option>
       </select>
-      <button type="submit">＋ Ajouter</button>
-    </form>
-    <div id="custom-buttons"></div>
-    <p class="hint">Les boutons ajoutés sont enregistrés dans ce navigateur. Ils réutilisent les sons de la catégorie choisie.</p>
-  </section>
 
-  <p id="status" role="status" aria-live="polite">La bibliothèque sonore sera ajoutée à cette page.</p>
 </main>
 
 <script>
