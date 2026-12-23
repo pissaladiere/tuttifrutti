@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="La boîte à bruits : une soundboard de sons courts et décalés.">
+  <meta name="theme-color" content="#202020">
+  <title>La boîte à bruits — Tuttifrutti</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #202020;
+      --panel: #2b2b2b;
+      --text: #f5f5f5;
+      --muted: #b9b9b9;
+      --accent: #ffcf5a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 28px 16px 48px;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { width: min(760px, 100%); margin: 0 auto; }
+    header { text-align: center; margin: 8px 0 28px; }
+    h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.2rem); letter-spacing: -1.5px; }
+    header p { margin: 8px 0 0; color: var(--muted); }
+    .sound-row { margin: 18px 0; }
+    .row-title {
+      margin: 0 0 9px; color: var(--muted); font-size: .78rem;
+      font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 9px; }
+    button {
+      min-height: 54px; padding: 12px 14px; border: 1px solid #555;
+      border-radius: 13px; background: var(--panel); color: var(--text);
+      font: inherit; font-weight: 650; cursor: pointer;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+    }
+    button:hover { background: #393939; border-color: #888; }
+    button:active { transform: scale(.97); }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 3px;
+    }
+    .seagull { background: #344b59; border-color: #58788b; }
+    .yes { background: #244b3b; border-color: #39765b; }
+    .no { background: #57302f; border-color: #8a4c49; }
+    .random { border-style: dashed; color: var(--accent); }
+    .true { background: #24533a; border-color: #42885e; }
+    .false { background: #5a2929; border-color: #934444; }
+    .custom-area {
+      margin-top: 30px; padding: 16px; border: 1px solid #484848;
+      border-radius: 16px; background: #262626;
+    }
+    .custom-area h2 { margin: 0 0 12px; font-size: 1rem; }
+    .custom-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+    input, select {
+      min-width: 0; padding: 11px; border: 1px solid #555;
+      border-radius: 9px; background: #1d1d1d; color: var(--text); font: inherit;
+    }
+    .custom-form button { min-height: 42px; padding: 9px 14px; }
+    #custom-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 9px; margin-top: 12px; }
+    #status { min-height: 1.4em; margin: 16px 2px 0; color: var(--muted); font-size: .88rem; text-align: center; }
+    .hint { margin: 9px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    @media (max-width: 520px) {
+      body { padding: 20px 12px 36px; }
+      .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .custom-form { grid-template-columns: 1fr; }
+      .custom-form button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>La boîte à bruits</h1>
+    <p>Un bouton. Un son. Et parfois, beaucoup trop de bruit.</p>
+  </header>
+
+  <section class="sound-row" aria-label="Mouette">
+    <div class="buttons">
+      <button class="seagull" data-sound="seagull">🪽 Mouette</button>
+    </div>
+  </section>
+
+  <section class="sound-row" aria-labelledby="yes-no-title">
+    <h2 class="row-title" id="yes-no-title">Oui / Non</h2>
+    <div class="buttons">
+      <button class="yes" data-sound="yesStrong">Oui !</button>
+      <button class="yes" data-sound="yesNeutral">Oui</button>
+      <button class="random" data-random="yesNo">Random</button>
+      <button class="no" data-sound="noNeutral">Non</button>
+      <button class="no" data-sound="noStrong">Non !</button>
+    </div>
+  </section>
+
+  <section class="sound-row" aria-labelledby="true-false-title">
+    <h2 class="row-title" id="true-false-title">Vrai / Faux</h2>
+    <div class="buttons">
+      <button class="true" data-sound="true">✓ Vrai</button>
+      <button class="random" data-random="trueFalse">Random</button>
+      <button class="false" data-sound="false">✕ Faux</button>
+    </div>
+  </section>
+
+  <section class="sound-row" aria-labelledby="approval-title">
+    <h2 class="row-title" id="approval-title">(Dés)approbation</h2>
+    <div class="buttons">
+      <button class="yes" data-sound="great">Génial !</button>
+      <button class="random" data-random="approval">Random</button>
+      <button class="no" data-sound="bad">Nul</button>
+    </div>
+  </section>
+
+  <section class="sound-row" aria-labelledby="laugh-title">
+    <h2 class="row-title" id="laugh-title">Rire</h2>
+    <div class="buttons">
+      <button data-sound="laughIntense">Rires intenses</button>
+      <button data-sound="laughLight">Rires légers</button>
+      <button class="random" data-random="laugh">Random</button>
+      <button data-sound="notFunny">Pas drôle</button>
+    </div>
+  </section>
+
+  <section class="sound-row" aria-labelledby="other-title">
+    <h2 class="row-title" id="other-title">Autres</h2>
+    <div class="buttons">
+      <button data-sound="fart">Prout</button>
+      <button data-sound="drumroll">Tadumtsss</button>
+    </div>
+  </section>
+
+  <section class="sound-row" aria-label="Son au hasard">
+    <div class="buttons">
+      <button class="random" data-random="all">🎲 Son au hasard</button>
+    </div>
+  </section>
+
+  <section class="custom-area" aria-labelledby="custom-title">
+    <h2 id="custom-title">Mes boutons personnalisés</h2>
+    <form class="custom-form" id="custom-form">
+      <input id="custom-label" type="text" maxlength="24" placeholder="Nom du bouton" required>
+      <select id="custom-category" aria-label="Catégorie de sons">
+        <option value="seagull">Mouette</option>
+        <option value="yesStrong">Oui !</option>
+        <option value="yesNeutral">Oui</option>
+        <option value="noNeutral">Non</option>
+        <option value="noStrong">Non !</option>
+        <option value="true">Vrai</option>
+        <option value="false">Faux</option>
+        <option value="great">Génial</option>
+        <option value="bad">Nul</option>
+        <option value="laughIntense">Rires intenses</option>
+        <option value="laughLight">Rires légers</option>
+        <option value="notFunny">Pas drôle</option>
+        <option value="fart">Prout</option>
+        <option value="drumroll">Tadumtsss</option>
+      </select>
+      <button type="submit">＋ Ajouter</button>
+    </form>
+    <div id="custom-buttons"></div>
+    <p class="hint">Les boutons ajoutés sont enregistrés dans ce navigateur. Ils réutilisent les sons de la catégorie choisie.</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite">La bibliothèque sonore sera ajoutée à cette page.</p>
+</main>
+
+<script>
+/*
+  BIBLIOTHÈQUE AUDIO
+  Ajoute les fichiers dans le dossier sonomoji/sounds/ du dépôt.
+  Puis remplace les tableaux vides ci-dessous par les chemins des fichiers.
+  Exemple : yesStrong: ["sounds/oui-affirmatif-01.mp3", "sounds/oui-affirmatif-02.mp3"]
+
+  Une même piste peut appartenir à plusieurs catégories si nécessaire.
+  Garde une trace de la source et de la licence de chaque fichier dans un
+  fichier séparé (par exemple sounds/credits.csv ou sounds/credits.md).
+*/
+const soundLibrary = {
+  seagull: [],
+  yesStrong: [],
+  yesNeutral: [],
+  noNeutral: [],
+  noStrong: [],
+  true: [],
+  false: [],
+  great: [],
+  bad: [],
+  laughIntense: [],
+  laughLight: [],
+  notFunny: [],
+  fart: [],
+  drumroll: []
+};
+
+const randomGroups = {
+  yesNo: ["yesStrong", "yesNeutral", "noNeutral", "noStrong"],
+  trueFalse: ["true", "false"],
+  approval: ["great", "bad"],
+  laugh: ["laughIntense", "laughLight", "notFunny"],
+  all: Object.keys(soundLibrary)
+};
+
+let currentAudio = null;
+let currentTrack = null;
+const status = document.getElementById("status");
+
+function getTracks(category) {
+  return soundLibrary[category] || [];
+}
+
+function chooseTrack(categories) {
+  const tracks = categories.flatMap(category => getTracks(category));
+  if (!tracks.length) return null;
+
+  // Évite autant que possible de rejouer exactement le même fichier deux fois.
+  const alternatives = tracks.filter(track => track !== currentTrack);
+  const pool = alternatives.length ? alternatives : tracks;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function playTrack(track) {
+  if (!track) {
+    status.textContent = "Aucun son n'est encore installé dans cette catégorie.";
+    return;
+  }
+
+  // Arrête immédiatement le son précédent, y compris si l'on reclique sur le même bouton.
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+
+  currentAudio = new Audio(track);
+  currentTrack = track;
+  currentAudio.currentTime = 0;
+  currentAudio.play().then(() => {
+    status.textContent = "Lecture en cours";
+  }).catch(() => {
+    status.textContent = "Impossible de lire ce fichier : vérifie son chemin et son format.";
+  });
+}
+
+function playCategory(category) {
+  playTrack(chooseTrack([category]));
+}
+
+function playRandom(groupName) {
+  playTrack(chooseTrack(randomGroups[groupName] || []));
+}
+
+document.querySelectorAll("button[data-sound]").forEach(button => {
+  button.addEventListener("click", () => playCategory(button.dataset.sound));
+});
+
+document.querySelectorAll("button[data-random]").forEach(button => {
+  button.addEventListener("click", () => playRandom(button.dataset.random));
+});
+
+// Boutons personnalisés : nom + catégorie, conservés dans le navigateur.
+const STORAGE_KEY = "sonomoji-custom-buttons-v1";
+const customForm = document.getElementById("custom-form");
+const customLabel = document.getElementById("custom-label");
+const customCategory = document.getElementById("custom-category");
+const customContainer = document.getElementById("custom-buttons");
+
+function loadCustomButtons() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomButtons(items) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+function renderCustomButtons() {
+  const items = loadCustomButtons();
+  customContainer.replaceChildren();
+
+  items.forEach((item, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = item.label;
+    button.addEventListener("click", () => playCategory(item.category));
+    customContainer.appendChild(button);
+  });
+}
+
+customForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const label = customLabel.value.trim();
+  const category = customCategory.value;
+  if (!label || !soundLibrary[category]) return;
+
+  const items = loadCustomButtons();
+  items.push({ label, category });
+  saveCustomButtons(items);
+  customLabel.value = "";
+  renderCustomButtons();
+});
+
+renderCustomButtons();
+</script>
+</body>
+</html>
