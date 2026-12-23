@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tuttifrutti — une petite collection d'expériences curieuses.">
+  <title>Tuttifrutti — un peu de tout</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #202020;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      padding: 35px 7%;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 100px;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    .logo span {
+      color: #f6a5c9;
+    }
+
+    .tag {
+      border: 1px solid #666;
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #ddd;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin-bottom: 55px;
+    }
+
+    .intro h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1;
+      letter-spacing: -4px;
+      margin-bottom: 22px;
+    }
+
+    .intro p {
+      color: #bdbdbd;
+      font-size: 17px;
+      line-height: 1.6;
+      max-width: 480px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 950px;
+    }
+
+    .card {
+      min-height: 230px;
+      padding: 27px;
+      border-radius: 17px;
+      color: #202020;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .pink { background: #f7b6d2; }
+    .green { background: #bde8ce; }
+    .yellow { background: #f9d58b; }
+    .blue { background: #bfc9f5; }
+
+    .symbol {
+      font-size: 42px;
+      font-weight: 300;
+    }
+
+    .card h2 {
+      font-size: 25px;
+      letter-spacing: -1px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 14px;
+      opacity: 0.75;
+    }
+
+    .status {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.5);
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 11px;
+      margin-top: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    footer {
+      margin-top: 90px;
+      padding: 25px 0;
+      border-top: 1px solid #444;
+      color: #888;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 6%;
+      }
+
+      header {
+        margin-bottom: 75px;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 190px;
+      }
+
+      .intro h1 {
+        letter-spacing: -2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">tuttifrutti<span>.</span></div>
+    <div class="tag">Bac à sable créatif</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Un peu de tout.</h1>
+      <p>
+      Une petite collection d'expériences curieuses.
+      Pas de grands objectifs mais quelques idées à explorer.
+      </p>
+    </section>
+
+    <section class="projects">
+
+      <div class="card pink">
+        <div class="symbol">♫</div>
+        <div>
+          <h2>Boîte à sons</h2>
+          <p></p>
+          <span class="status">Coming soon</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <div class="symbol">✳</div>
+        <div>
+          <h2>Exquis</h2>
+          <p>Un début et des fins</p>
+          <span class="status">Coming soon</span>
+        </div>
+      </div>
+
+      <div class="card yellow">
+        <div class="symbol">✎</div>
+        <div>
+          <h2>DOODLE</h2>
+          <p>Dessin coopératif</p>
+          <span class="status">Coming soon</span>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <div class="symbol">?</div>
+        <div>
+          <h2>QUIZ</h2>
+          <p>Challenge tes amis.</p>
+          <span class="status">Coming soon</span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    Fabriqué avec beaucoup de curiosité. © Tuttifrutti
+  </footer>
+
+</body>
+</html>
