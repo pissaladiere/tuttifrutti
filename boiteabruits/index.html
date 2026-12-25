@@ -115,8 +115,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .yes { background: #244b3b; border-color: #39765b; }
 .no { background: #57302f; border-color: #8a4c49; }
 .random { border-style: dashed; color: var(--accent); }
-.true { background: #24533a; border-color: #42885e; }
-.false { background: #5a2929; border-color: #934444; }
+/* .true { background: #24533a; border-color: #42885e; }
+.false { background: #5a2929; border-color: #934444; } */
 
 .custom-area {
   margin-top: 30px;
@@ -273,9 +273,9 @@ main {
   <section class="sound-row" aria-labelledby="true-false-title">
     <h2 class="row-title" id="true-false-title">Vrai / Faux</h2>
     <div class="buttons">
-      <button class="true" data-sound="true">✓ Vrai</button>
+      <button class="yes" data-sound="true">✓ Vrai</button>
       <button class="random" data-random="trueFalse">Random</button>
-      <button class="false" data-sound="false">✕ Faux</button>
+      <button class="no" data-sound="false">✕ Faux</button>
     </div>
   </section>
 
@@ -292,9 +292,9 @@ main {
     <h2 class="row-title" id="laugh-title">Rire</h2>
     <div class="buttons">
   <!--button data-sound="laughIntense">Rires intenses</button-->
-      <button data-sound="laughLight">Rires</button>
+      <button class="yes" data-sound="laughLight">Rires</button>
       <button class="random" data-random="laugh">Random</button>
-      <button data-sound="notFunny">Pas drôle</button>
+      <button class="no" data-sound="notFunny">Pas drôle</button>
     </div>
   </section>
 
