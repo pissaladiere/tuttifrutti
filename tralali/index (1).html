@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff9e9">
+  <meta name="description" content="Tralali — une microfiction par jour, autour d'un thème commun.">
+  <title>Tralali — Une histoire par jour</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #292936;
+      --cream: #fff9e9;
+      --yellow: #ffad19;
+      --terracotta: #d97856;
+      --muted: #777583;
+      --white: #fffefa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Nunito Sans", sans-serif;
+    }
+
+    .topbar {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .tutti-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: .8;
+      transition: opacity .2s ease;
+    }
+
+    .tutti-link:hover { opacity: 1; }
+
+    /* Remplacer le fichier par le logo Tutti Frutti */
+    .tutti-logo {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    main {
+      width: min(680px, calc(100% - 36px));
+      margin: 20px auto 70px;
+      text-align: center;
+    }
+
+    .brand-logo {
+      display: block;
+      width: min(420px, 88%);
+      height: auto;
+      margin: 0 auto 8px;
+      mix-blend-mode: multiply;
+    }
+
+    .tagline {
+      margin: 0 auto;
+      max-width: 470px;
+      font-size: clamp(17px, 2.8vw, 20px);
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .intro {
+      margin: 12px auto 34px;
+      max-width: 490px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .daily-theme {
+      padding: 25px 24px 27px;
+      margin: 0 auto 26px;
+      background: var(--white);
+      border: 1px solid rgba(41, 41, 54, .08);
+      border-radius: 20px;
+      box-shadow: 0 8px 28px rgba(41, 41, 54, .045);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .theme-title {
+      margin: 0;
+      font-size: clamp(25px, 5vw, 34px);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .theme-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .auth {
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .auth-intro {
+      margin: 0 0 15px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .auth-button {
+      width: 100%;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin: 10px 0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .auth-button:hover {
+      transform: translateY(-1px);
+      background: rgba(41, 41, 54, .045);
+    }
+
+    .auth-button.primary {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .auth-button.primary:hover { background: #3a3a49; }
+
+    .google-g {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      color: #4285f4;
+    }
+
+    .email-panel {
+      display: none;
+      margin-top: 15px;
+      padding: 18px;
+      text-align: left;
+      background: var(--white);
+      border: 1px solid rgba(41, 41, 54, .1);
+      border-radius: 16px;
+    }
+
+    .email-panel.visible { display: block; }
+
+    .email-panel label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .email-panel input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1px solid rgba(41, 41, 54, .2);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+    }
+
+    .email-panel button {
+      width: 100%;
+      margin-top: 10px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 45px;
+      color: #96939a;
+      font-size: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .topbar { padding: 16px 0; }
+      main { margin-top: 12px; }
+      .brand-logo { width: min(340px, 92%); }
+      .daily-theme { padding: 22px 17px 24px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <!-- Remplacer le href par l'adresse exacte du site Tutti Frutti.
+         Ajouter le logo dans assets/logo-tutti-frutti.png -->
+    <a class="tutti-link" href="https://URL-DU-SITE-TUTTI-FRUTTI-A-COMPLETER" aria-label="Retour au site Tutti Frutti">
+      <img class="tutti-logo" src="assets/logo-tutti-frutti.png" alt="">
+      <span>Tutti Frutti</span>
+    </a>
+  </header>
+
+  <main>
+    <img class="brand-logo" src="assets/tralali-logo.png" alt="Tralali">
+
+    <p class="tagline">Une histoire, un thème, chaque jour.</p>
+    <p class="intro">
+      Tralali, c'est un rendez-vous quotidien pour écrire de courtes histoires.
+      Un thème commun, quelques centaines de mots et autant d'imaginations différentes.
+      Écris ta microfiction aujourd'hui, découvre celles des autres ce soir.
+    </p>
+
+    <section class="daily-theme" aria-labelledby="theme-heading">
+      <p class="eyebrow" id="theme-heading">Le thème du jour</p>
+      <!-- Modifier le thème et la contrainte chaque jour, en attendant le branchement à la base de données. -->
+      <h1 class="theme-title" id="daily-theme">À compléter</h1>
+      <p class="theme-note" id="daily-constraint">150 à 300 mots · Une seule histoire par jour</p>
+    </section>
+
+    <section class="auth" aria-label="Connexion">
+      <p class="auth-intro">Prêt·e à participer ?</p>
+
+      <button class="auth-button" id="google-login" type="button">
+        <span class="google-g" aria-hidden="true">G</span>
+        Continuer avec Google
+      </button>
+
+      <button class="auth-button primary" id="email-toggle" type="button">
+        <span aria-hidden="true">✉</span>
+        Continuer avec une adresse e-mail
+      </button>
+
+      <form class="email-panel" id="email-form">
+        <label for="email">Ton adresse e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="nom@exemple.fr" required>
+        <button type="submit">Recevoir mon lien de connexion</button>
+      </form>
+
+      <p class="message" id="auth-message" role="status" aria-live="polite">
+        La lecture des histoires est publique. La connexion est nécessaire pour écrire.
+      </p>
+    </section>
+
+    <footer>Tralali · Une petite histoire peut commencer n'importe où.</footer>
+  </main>
+
+  <!--
+    AUTHENTIFICATION SUPABASE
+    1. Créer/configurer le projet Supabase.
+    2. Remplacer les deux valeurs ci-dessous.
+    3. Activer Google dans Authentication > Providers et configurer les URL de redirection.
+    4. Configurer l'envoi des liens e-mail dans Supabase.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://VOTRE-PROJET.supabase.co";
+    const SUPABASE_ANON_KEY = "VOTRE-CLE-ANON";
+
+    const emailToggle = document.getElementById("email-toggle");
+    const emailForm = document.getElementById("email-form");
+    const message = document.getElementById("auth-message");
+
+    emailToggle.addEventListener("click", () => {
+      emailForm.classList.toggle("visible");
+      if (emailForm.classList.contains("visible")) {
+        document.getElementById("email").focus();
+      }
+    });
+
+    function getSupabaseClient() {
+      if (!window.supabase || SUPABASE_URL.includes("VOTRE-PROJET") ||
+          SUPABASE_ANON_KEY.includes("VOTRE-CLE")) {
+        message.textContent = "La connexion sera activée après configuration du projet Supabase.";
+        return null;
+      }
+      return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    document.getElementById("google-login").addEventListener("click", async () => {
+      const client = getSupabaseClient();
+      if (!client) return;
+
+      message.textContent = "Redirection vers Google…";
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin }
+      });
+      if (error) message.textContent = "Connexion impossible : " + error.message;
+    });
+
+    emailForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const client = getSupabaseClient();
+      if (!client) return;
+
+      const email = document.getElementById("email").value.trim();
+      message.textContent = "Envoi du lien de connexion…";
+      const { error } = await client.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: window.location.origin }
+      });
+
+      message.textContent = error
+        ? "Impossible d'envoyer le lien : " + error.message
+        : "Un lien de connexion vient de t'être envoyé par e-mail.";
+    });
+  </script>
+</body>
+</html>
